@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código X: Misión Inecuaciones - Pablo de Tarso</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2 family=Fredoka+One&family=Quicksand:wght@400;600;700&family=Comfortaa:wght@700&display=swap');
+
+        :root {
+            --rosa-fuerte: #ff80ab;
+            --rosa-pastel: #fce4ec;
+            --morado: #9c27b0;
+            --azul-celeste: #b3e5fc;
+            --verde-chulito: #66bb6a;
+            --rojo-error: #ff5252;
+            --morado-pastel: #e1bee7;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--rosa-pastel);
+            background-image: radial-gradient(circle, #f8bbd0 12%, transparent 12%);
+            background-size: 28px 28px;
+            margin: 0;
+            padding: 0;
+            color: #4a148c;
+        }
+
+        /* Marcador de Puntos Súper Animado */
+        .score-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffffff, #fff0f5);
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 4px dashed var(--rosa-fuerte);
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: #ff4081;
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: floaty 3s ease-in-out infinite;
+        }
+
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        /* Encabezado Estilo Póster Pastel */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 8px dashed var(--rosa-fuerte);
+            border-radius: 0 0 60px 60px;
+            box-shadow: 0 12px 35px rgba(255, 128, 171, 0.25);
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 4.5rem;
+            margin: 0;
+            background: linear-gradient(45deg, #ff4081, #ab47bc, #29b6f6, #66bb6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(3px 3px 0px rgba(255,255,255,0.9));
+            letter-spacing: 4px;
+            animation: colorShift 8s infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) drop-shadow(3px 3px 0px #fff); }
+            100% { filter: hue-rotate(360deg) drop-shadow(3px 3px 0px #fff); }
+        }
+
+        .sub-header {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.6rem;
+            color: var(--morado);
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin: 8px 0 0 0;
+            color: #7b1fa2;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        /* Caja de Desafíos Remodelada */
+        .card {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            border: 6px solid var(--azul-celeste);
+            box-shadow: 15px 15px 0px rgba(179, 229, 252, 0.5);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '🎮';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 5rem;
+            opacity: 0.08;
+            transform: rotate(15deg);
+        }
+
+        .card h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--morado);
+            font-size: 2rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #6a1b9a;
+        }
+
+        /* Grupos de Estilizado Kawaii */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            color: #7b1fa2;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 16px;
+            border: 3px solid var(--morado-pastel);
+            border-radius: 24px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a148c;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #fffbfe;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--rosa-fuerte);
+            box-shadow: 0 0 0 5px rgba(255, 128, 171, 0.25);
+            background: white;
+        }
+
+        /* Botón de Acción 3D */
+        .btn-check {
+            background: linear-gradient(135deg, #ff4081, #ec407a);
+            color: white;
+            border: none;
+            padding: 20px;
+            width: 100%;
+            border-radius: 25px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 0px #c2185b;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0px #c2185b;
+        }
+
+        .btn-check:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px #c2185b;
+        }
+
+        /* Cuadros de Alerta de Respuesta */
+        .result-box {
+            border-radius: 32px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+            margin-top: 30px;
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .correcto {
+            display: block;
+            background: #e8f5e9;
+            border: 6px solid var(--verde-chulito);
+            color: #1b5e20;
+            box-shadow: 0 10px 20px rgba(102, 187, 106, 0.2);
+        }
+
+        .incorrecto {
+            display: block;
+            background: #ffebee;
+            border: 6px solid var(--rojo-error);
+            color: #b71c1c;
+            box-shadow: 0 10px 20px rgba(255, 82, 82, 0.2);
+        }
+
+        .result-box h2 {
+            font-family: 'Fredoka One', cursive;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .explanation {
+            background: #fffde7;
+            padding: 22px;
+            border-radius: 22px;
+            border: 3px dashed #fbc02d;
+            margin-top: 20px;
+            text-align: left;
+            color: #e65100;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        /* Panel de Créditos Renovado */
+        .credits-section {
+            background: #fdfbff;
+            border-radius: 45px;
+            padding: 45px;
+            border: 5px solid var(--morado);
+            box-shadow: 0 15px 30px rgba(156, 39, 176, 0.1);
+        }
+
+        .school-header {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: var(--morado);
+            margin-bottom: 35px;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        .grid-credits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .credit-item {
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 6px 0px #f3e5f5;
+            border: 3px solid #e1bee7;
+        }
+
+        .credit-item.full { 
+            grid-column: span 2; 
+            border: 4px solid var(--rosa-fuerte);
+            background: #fff5f8;
+            box-shadow: 0 6px 0px #f8bbd0;
+        }
+
+        .credit-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #d81b60;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .credit-name {
+            font-family: 'Fredoka One', cursive;
+            color: #4a148c;
+        }
+
+        .badge-content {
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #4a148c;
+        }
+
+        /* Estilo de Fotos de Profesores */
+        .profesores-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .foto-profesor {
+            width: 75px;          
+            height: 75px;         
+            border-radius: 50%;   
+            object-fit: cover;    
+            border: 3px solid var(--azul-celeste);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .foto-profesor:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px 20px 20px;
+            font-weight: 700;
+            color: #7b1fa2;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+<style>
+        /* Contenedor principal en la esquina inferior izquierda */
+        .redes-fijas {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column; /* Uno arriba del otro */
+            gap: 15px; /* Espacio entre ellos */
+            z-index: 1000;
+        }
+
+        /* Estilo base para los botones redondos */
+        .icono-red {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%; /* Hace el botón redondo */
+            color: white;
+            text-decoration: none;
+            font-size: 24px; /* Tamaño del icono */
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        /* Efecto al pasar el cursor por encima (se engrandece un poco) */
+        .icono-red:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        /* Color de fondo estilo degradado de Instagram */
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        /* Color de fondo negro de TikTok */
+        .tiktok {
+            background-color: #000000;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <div class="redes-fijas">
+        
+        <a href="https://www.instagram.com/media._1101jt?igsh=eHpveXNoa283dzA2" target="_blank" rel="noopener noreferrer" class="icono-red instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        
+        <a href="https://www.tiktok.com/@media_.1101jt?_r=1&_t=ZS-975AHwQhRx9" target="_blank" rel="noopener noreferrer" class="icono-red tiktok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        
+    </div>
+
+</body>
+</html>
+    <div class="score-badge">
+        <i class="fas fa-star" style="color: #ffca28;"></i> Puntos: <span id="points">0</span>
+    </div>
+
+    <header>
+        <h1 class="main-title">CÓDIGO X</h1>
+        <div class="sub-header">✨ La Misión de las Inecuaciones ✨</div>
+        <p><b>Micro:bit + Matemáticas + Diversión</b></p>
+    </header>
+
+    <div class="container">
+        
+        <section class="card">
+            <h3><i class="fas fa-gamepad" style="color: #ff4081;"></i> ¡Comienza el Desafío!</h3>
+            <p>Selecciona el ejercicio matemático que está mostrando tu tarjeta Micro:bit en este instante e introduce el valor que asignaste.</p>
+            
+            <div class="input-group">
+                <label><i class="fas fa-list-ol" style="color: var(--morado);"></i> 1. Elige tu Inecuación Activa:</label>
+                <select id="problem-select">
+                    <option value="">-- Haz clic para desplegar la lista --</option>
+                    <option value="f1">Fácil: x > 2</option>
+                    <option value="f2">Fácil: x < 8</option>
+                    <option value="m1">Medio: 2x + 1 > 7</option>
+                    <option value="m2">Medio: 3x - 4 < 8</option>
+                    <option value="d1">Difícil: 5x + 2 > 17</option>
+                    <option value="d2">Difícil: 4 - 3x > -5</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-keyboard" style="color: var(--morado);"></i> 2. Digita el número que pusiste para X:</label>
+                <input type="number" id="user-answer" placeholder="Ejemplo: 5" step="any">
+            </div>
+
+            <button class="btn-check" onclick="checkAnswer()">🚀 VERIFICAR RESPUESTA 🚀</button>
+
+            <div id="result" class="result-box">
+                <h2 id="res-title"></h2>
+                <p id="res-text"></p>
+                <div id="res-explanation" class="explanation"></div>
+            </div>
+        </section>
+
+        <section class="credits-section">
+            <div class="school-header">
+                       <img src="C:\Users\orjue\Documents\proyecto de matematicas\escudo\WhatsApp Image 2026-06-15 at 2.22.53 PM.jpeg"alt="Escudo" class="foto-profesor">
+                 Colegio Pablo de Tarso I.E.D
+            </div>
+
+            <div class="grid-credits">
+                <div class="credit-item full">
+                    <div class="credit-title"> Creadora </div>
+<img src="C:\Users\orjue\Documents\proyecto de matematicas\creadora\yiseth.jpeg"alt="Escudo" class="foto-profesor">
+
+                    <div class="credit-name" style="font-size: 1.6rem; color: #4a148c;">Yiseth Estefan Orjuela Gonzalez</div>
+                </div>
+
+                <div class="credit-item">
+                    <div class="credit-title"> Docentes Del Proyecto</div>
+                    <div class="profesores-container">
+                        <img src="C:\Users\orjue\Documents\proyecto de matematicas\profes\Luis.jpeg" alt="Docente Luis Sarmiento" class="foto-profesor">
+<div class="badge-content">
+                        Luis Sarmiento<br>
+                        
+                    </div>
+                        <img src="C:\Users\orjue\Documents\proyecto de matematicas\profes\Jenny.jpeg" alt="Docente Jenny Cuesta" class="foto-profesor">
+
+           <div class="badge-content">
+                        Jenny Cuesta <br>
+                        
+                    </div>
+             <img src="C:\Users\orjue\Documents\proyecto de matematicas\profes\Pedro.jpeg" alt="Docente Pedro Chaparro" class="foto-profesor">
+                 <div class="badge-content">
+                        Pedro Chaparro 
+                        
+                    </div>
+  </div>
+
+                                   </div>
+
+                <div class="credit-item" style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="credit-title">Integrantes</div>
+                  <div class="integrantes -container">
+                        <img src="C:\Users\orjue\Documents\proyecto de matematicas\integrantes\Darma.jpeg" alt="Docente Luis Sarmiento" class="foto-profesor">
+<div class="badge-content" style="font-size: 1.3rem; padding: 10px 0;">
+                        Darma Cortes <br>
+                    </div>
+                
+                        <img src="C:\Users\orjue\Documents\proyecto de matematicas\integrantes\karoll.jpeg" alt="Docente Jenny Cuesta" class="foto-profesor">
+                                            </div>
+<div class="badge-content" style="font-size: 1.3rem; padding: 10px 0;">
+                        Karoll Avila  <br>
+                    </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        Hecho con un toque de magia ✨ para el Grado 11-01 J.T.
+    </footer>
+
+    <script>
+        let puntos = 0;
+
+        // Base de datos estricta con funciones matemáticas reales
+        const baseDatos = {
+            f1: { cond: (x) => x > 2, txt: "x > 2", exp: "¡Busca números mayores estrictos a 2! Por ejemplo: 3, 4, 5, 10..." },
+            f2: { cond: (x) => x < 8, txt: "x < 8", exp: "¡El número que ingreses debe ser menor a 8! Te sirve el 7, 6, 5, 0, etc." },
+            m1: { cond: (x) => x > 3, txt: "2x + 1 > 7", exp: "Al despejar: 2x > 6, lo que significa <b>x > 3</b>. ¡Pon un número más grande que 3!" },
+            m2: { cond: (x) => x < 4, txt: "3x - 4 < 8", exp: "Al despejar: 3x < 12, lo que significa <b>x < 4</b>. ¡Usa cualquier número menor que 4!" },
+            d1: { cond: (x) => x > 3, txt: "5x + 2 > 17", exp: "Al despejar: 5x > 15, dando como resultado <b>x > 3</b>. ¡Prueba un valor mayor a 3!" },
+            d2: { cond: (x) => x < 3, txt: "4 - 3x > -5", exp: "¡Ojo al signo negativo! -3x > -9, al dividir por un negativo el signo se voltea: <b>x < 3</b>. Intenta con un número menor a 3." }
+        };
+
+        function checkAnswer() {
+            const probId = document.getElementById('problem-select').value;
+            const ans = parseFloat(document.getElementById('user-answer').value);
+            const resBox = document.getElementById('result');
+            const resTitle = document.getElementById('res-title');
+            const resText = document.getElementById('res-text');
+            const resExp = document.getElementById('res-explanation');
+
+            if (!probId || isNaN(ans)) {
+                alert("✨ ¡Oye! Selecciona un ejercicio e introduce el número de tu Micro:bit para poder verificar.");
+                return;
+            }
+
+            const data = baseDatos[probId];
+            const esCorrecto = data.cond(ans);
+
+            resBox.style.display = "block";
+
+            if (esCorrecto) {
+                resBox.className = "result-box correcto";
+                resTitle.innerHTML = "🎉 ¡CHULITO! ¡MISIÓN CUMPLIDA! 🌈";
+                resText.innerHTML = `¡Estupendo! El número <b>${ans}</b> es una solución válida y correcta para la inecuación <b>${data.txt}</b>.`;
+                resExp.style.display = "none";
+                puntos += 10;
+                document.getElementById('points').innerText = puntos;
+            } else {
+                resBox.className = "result-box incorrecto";
+                resTitle.innerHTML = "❌ ¡INCORRECTO! INTÉNTALO DE NUEVO 👾";
+                resText.innerHTML = `El valor <b>${ans}</b> no cumple la condición matemática para <b>${data.txt}</b>.`;
+                resExp.style.display = "block";
+                resExp.innerHTML = `<b>💡 Pista de resolución:</b> ${data.exp}`;
+            }
+            
+            resBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
